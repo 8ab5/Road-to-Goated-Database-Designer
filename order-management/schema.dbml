@@ -1,0 +1,73 @@
+Table Orders {
+  OrderId integer [primary key]
+  CustomerId integer [not null]
+  EmployeeId integer
+  OrderType varchar
+  OrderDate datetime2
+  ShippedDate datetime2
+  ShippedDetails varchar
+}
+
+Table OrderDetails {
+  OrderId integer [not null]
+  ProductId integer [not null]
+  Quantity integer [not null]
+  UnitPrice money [not null]
+
+  indexes {
+    (OrderId, ProductId) [pk]
+  }
+}
+
+Table Customers {
+  CustomerId integer [primary key]
+  CustomerName varchar
+  CustomerType varchar
+}
+
+Table Payments {
+  PaymentId integer [primary key]
+  OrderId integer [not null]
+  PaymentAmount money
+  PaymentDate datetime2
+}
+
+Table Records {
+  RecordId integer [primary key]
+  OrderId integer [not null]
+  RecordDate datetime2
+}
+
+Table Products {
+  ProductId integer [primary key]
+  SupplierId integer [not null]
+  ProductName varchar
+  CostPerUnit money
+}
+
+Table Suppliers {
+  SupplierId integer [primary key]
+  SupplierName varchar
+}
+
+Table Employees {
+  EmployeeId integer [primary key]
+  EmployeeName varchar
+  Salary money
+}
+
+// Relationships
+
+Ref: Orders.CustomerId > Customers.CustomerId
+
+Ref: Orders.EmployeeId > Employees.EmployeeId
+
+Ref: OrderDetails.OrderId > Orders.OrderId
+
+Ref: OrderDetails.ProductId > Products.ProductId
+
+Ref: Products.SupplierId > Suppliers.SupplierId
+
+Ref: Payments.OrderId > Orders.OrderId
+
+Ref: Records.OrderId > Orders.OrderId
